@@ -8,6 +8,8 @@ import config from '@/payload.config'
 
 import Image from 'next/image'
 import './styles.css'
+import Sidebar from '@/components/Sidebar'
+
 
 
 
@@ -20,8 +22,9 @@ export default async function HomePage() {
   const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
 
   return (
-    <div className="text-foreground bg-background ">
+    <div className="text-foreground bg-background  ">
       <HeroSection />
+      <Sidebar />
       
     </div>
   )
