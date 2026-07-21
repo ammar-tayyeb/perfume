@@ -129,6 +129,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  role: 'admin' | 'customer';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -172,13 +173,14 @@ export interface Media {
  * via the `definition` "products".
  */
 export interface Product {
-  id: string;
+  id: number;
   title: string;
   subtitle?: string | null;
   price: number;
-  category?: string | null;
+  category?: string[] | null;
   image?: (number | null) | Media;
   notes?: string[] | null;
+  size?: ('100ml' | '200ml' | '300ml') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -216,7 +218,7 @@ export interface PayloadLockedDocument {
       } | null)
     | ({
         relationTo: 'products';
-        value: string | Product;
+        value: number | Product;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -265,6 +267,7 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -305,13 +308,13 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
-  id?: T;
   title?: T;
   subtitle?: T;
   price?: T;
   category?: T;
   image?: T;
   notes?: T;
+  size?: T;
   updatedAt?: T;
   createdAt?: T;
 }
