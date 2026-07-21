@@ -10,14 +10,15 @@ const payload = await getPayload({ config })
 
 const content = await payload.findGlobal({
   slug: 'home-page',
-  //  locale: 'en'
+  locale: 'en',
+fallbackLocale: false,
 })
 const HeroSection = () => {
   console.log(content)
 
   return (
     <div
-      className="w-full h-dvh p-4 m-0 flex flex-col items-stretch justify-center gap-8"
+      className="w-full h-[calc(100vh-60px)] p-4 m-0 flex flex-col items-stretch justify-center gap-8"
       style={{
         backgroundImage: `url(${content.mainImage.url})`,
         backgroundSize: 'cover',
@@ -29,13 +30,13 @@ const HeroSection = () => {
       </span>
 
       <>
-        <h2 className='text-center text-2xl font-bold capitalize text-foreground'>
+        <h2 className='text-center text-2xl font-bold capitalize text-foreground '>
           {content.slogan}
         </h2>
       </>
 
-      <div>
-          <Button className={"w-full"}>
+      <div className='flex justify-center items-center gap-4'>
+          <Button className={"w-full max-w-150 h-12 bg-primary text-primary-foreground" }>
              Discover More
           </Button>
           

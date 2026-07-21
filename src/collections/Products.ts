@@ -4,11 +4,6 @@ export const Products: CollectionConfig = {
 
   fields: [
     {
-      name: 'id',
-      type: 'text',
-      required: true,
-    },
-    {
       name: 'title',
       type: 'text',
       required: true,
@@ -28,6 +23,7 @@ export const Products: CollectionConfig = {
       name: 'category',
       type: 'select',
       localized: true,
+      hasMany: true,
 
       options: [],
     },
@@ -42,6 +38,12 @@ export const Products: CollectionConfig = {
       options: [],
       hasMany: true,
       localized: true,
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['100ml', '200ml', '300ml'],
+      
     },
   ],
 }
