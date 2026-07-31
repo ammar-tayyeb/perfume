@@ -20,18 +20,18 @@ const HeroSection = () => {
     <div
       className="w-full h-[calc(100vh-60px)] p-4 m-0 flex flex-col items-stretch justify-center gap-8"
       style={{
-        backgroundImage: `url(${content.mainImage.url})`,
+        backgroundImage: `url(${content?.mainImage?.url})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
       <span className='block text-foreground uppercase text-center tracking-[3px]'>
-        {content.subtitle}
+        {content?.subtitle}
       </span>
 
       <>
         <h2 className='text-center text-2xl font-bold capitalize text-foreground '>
-          {content.slogan}
+          {content?.slogan}
         </h2>
       </>
 
