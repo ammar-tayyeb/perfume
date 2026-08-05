@@ -7,24 +7,41 @@ export const HomePage: GlobalConfig = {
       name: 'slogan',
       type: 'text',
       required: true,
-      localized : true,
+      localized: true,
     },
     {
-        name : "mainImage",
-        type : "upload",
-        relationTo : "media",
-        required : true,
+      name: 'mainImage',
+      type: 'upload',
+      relationTo: 'media',
+      required: true,
     },
     {
-        name : 'subtitle',
-        type : 'text',
-        localized : true,
+      name: 'subtitle',
+      type: 'text',
+      localized: true,
     },
     {
-        name : 'Body',
-        type : 'richText',
-        localized : true,
+      name: 'selections',
+      type: 'array',
+      fields: [
+        {
+          name: 'selectionTitle',
+          type: 'text',
+          localized: true,
+          required : true
+        },
+        {
+          name: 'selectionDes',
+          type: 'textarea',
+          localized: true,
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          required : true
+        },
+      ],
     },
-
   ],
 }
