@@ -367,21 +367,14 @@ export interface HomePage {
   slogan: string;
   mainImage: number | Media;
   subtitle?: string | null;
-  Body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  selections?:
+    | {
+        selectionTitle: string;
+        selectionDes?: string | null;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -393,7 +386,14 @@ export interface HomePageSelect<T extends boolean = true> {
   slogan?: T;
   mainImage?: T;
   subtitle?: T;
-  Body?: T;
+  selections?:
+    | T
+    | {
+        selectionTitle?: T;
+        selectionDes?: T;
+        image?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
