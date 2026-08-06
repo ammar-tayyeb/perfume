@@ -14,7 +14,7 @@
   --primary: #000000;
   --primary-foreground: #ffffff;
   --secondary: #F5F5F7;
-  --secondary-foreground: #434547;
+  --secondary-foreground: #1a1a1a;
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);

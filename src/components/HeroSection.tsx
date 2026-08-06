@@ -17,15 +17,15 @@ const HeroSection = async () => {
   const { t } = await getT('common')
   return (
     <div
-      className="w-full h-[calc(100vh-90px)] p-4 m-0 flex flex-col items-stretch justify-center gap-16 rounded-xl "
+      className="w-full h-[calc(100vh-90px)]  m-0 flex flex-col items-stretch justify-end gap-8 rounded-xl py-18 px-4 lg:h-screen"
       style={{
-        backgroundImage: `url(${content?.mainImage?.url})`,
+        backgroundImage: `url(${content?.mainImage?.url ?? ''})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
       <>
-        <h2 className='text-center text-4xl font-bold capitalize text-foreground '>
+        <h2 className='text-center text-3xl font-semibold capitalize text-foreground '>
           {content?.slogan}
         </h2>
 
