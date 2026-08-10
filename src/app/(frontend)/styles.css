@@ -14,7 +14,7 @@
   --primary: #000000;
   --primary-foreground: #ffffff;
   --secondary: #F5F5F7;
-  --secondary-foreground: #1a1a1a;
+  --secondary-foreground: #444748;
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
@@ -294,5 +294,36 @@ svg {
   }
   html {
     @apply font-sans;
+  }
+}
+
+@keyframes cart-drawer-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+[data-slot='drawer-content'][data-side='right'] {
+  animation: cart-drawer-in 0.35s ease-out forwards;
+}
+
+[data-slot='drawer-content'][data-side='left'] {
+  animation: cart-drawer-in 0.35s ease-out forwards;
+  animation-name: cart-drawer-in-left;
+}
+
+@keyframes cart-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
 }

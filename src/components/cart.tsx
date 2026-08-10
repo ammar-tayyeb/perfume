@@ -13,17 +13,20 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer'
 
-
 const Cart = () => {
-  const locale = useParams()
-  
-  
+  const { lng } = useParams()
+  const isRtl = lng === 'ar'
+
   return (
-    <Drawer swipeDirection={locale.lng=="en" ? "right" : "left" }>
-      <DrawerTrigger render={<Button variant="outline" />}>
-        <Handbag className=" h-4 w-4" />
-      </DrawerTrigger>
-      <DrawerContent>
+    <Drawer swipeDirection={isRtl ? 'left' : 'right'}>
+      <DrawerTrigger
+        render={
+          <Button variant="outline">
+            <Handbag className="h-4 w-4 text-foreground" />
+          </Button>
+        }
+      ></DrawerTrigger>
+      <DrawerContent className="rounded-xl border-l-0 shadow-2xl ">
         <DrawerHeader>
           <DrawerTitle>Shopping Cart</DrawerTitle>
           <DrawerDescription>3 items in your cart</DrawerDescription>
