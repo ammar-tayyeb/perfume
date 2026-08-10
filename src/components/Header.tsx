@@ -1,15 +1,17 @@
-import React from 'react'
+import Sidebar from '@/components/sidear';
+import Link from 'next/dist/client/link';
+import Cart from '@/components/cart';
 
-import Sidebar from '@/components/sidear'
-import Cart from '@/components/cart'
-
+import { Button } from './ui/button';
 
 
 const Header = () => {
   return (
-    <div className="flex justify-between py-2 px-10 align-middle items-center text-foreground h-15">
+    <div className="relative z-50 flex justify-between items-center h-15 px-10 py-2 align-middle text-foreground ">
       <Sidebar />
-      <h2 className="text-2xl font-bold ">ESSENCE</h2>
+      <Link className="text-2xl font-bold " href="/">
+        ESSENCE
+      </Link>
       <Cart />
     </div>
   )

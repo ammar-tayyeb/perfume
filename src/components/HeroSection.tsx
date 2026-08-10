@@ -1,45 +1,51 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { Button } from '@/components/ui/button';
+import type { Media } from '@/payload-types';
+// Translations
+import { getT } from 'next-i18next/server';
+import config from '@payload-config';
+import { getPayload } from 'payload';
+import Image from 'next/image';
 
-import { Button } from '@/components/ui/button'
-
-// Translations 
-import { getT } from 'next-i18next/server'
+import ButtonTest from './ButtonTest';
 
 
 const payload = await getPayload({ config })
 const content = await payload.findGlobal({
   slug: 'home-page',
   locale: 'en',
-fallbackLocale: false,
+  fallbackLocale: false,
+  depth: 1, // ← مهم جداً: يجلب الصورة كـ object وليس ID فقط
 })
+
 const HeroSection = async () => {
   const { t } = await getT('common')
+  const image: Media | null = (await content?.mainImage) as Media | null
   return (
-    <div
-      className="w-full h-[calc(100vh-90px)]  m-0 flex flex-col items-stretch justify-end gap-8 rounded-xl py-18 px-4 lg:h-screen"
-      style={{
-        backgroundImage: `url(${content?.mainImage?.url ?? ''})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-    >
-      <>
-        <h2 className='text-center text-3xl font-semibold capitalize text-foreground '>
-          {content?.slogan}
-        </h2>
+    <div className="relative z-0 m-0 flex h-[calc(100vh-90px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 lg:h-screen">
+      {image?.url && (
+        <Image
+          src={image.url}
+          alt={image.alt ?? ''}
+          fill
+          priority
+          className="pointer-events-none rounded-2xl object-cover object-center blur-[1px]"
+        />
+      )}
+      <h2 className="absolute bottom-1/3 text-2xl font-semibold text-foreground text-center w-full  md:text-4xl lg:text-6xl ">
+        {content.slogan}
+      </h2>
+      <p className="absolute bottom-1/5  text-[1.2em]  text-center text-secondary-foreground left-1/2 transform -translate-x-1/2 w-70 sm:w-120 md:w-140  md:text-lg lg:w-160 lg:text-xl ">
+        {content.subtitle}
+      </p>
+      <Button
+        className={
+          'bg-primary h-10 absolute bottom-1/10 text-primary-foreground delay-150 duration-300 ease-in-out hover:bg-primary/90 hover:w-45 w-40 mx-auto left-0 right-0 '
+        }
+      >
+        {t('shop-now')}
+      </Button>
 
-        <p className='text-secondary-foreground text-center tracking-tight '>
-          {content.subtitle}
-        </p>
-      </>
-
-      <div className='flex justify-center items-center gap-4'>
-          <Button className={"w-40 max-w-150 h-12 bg-primary text-primary-foreground rounded-xl hover:w-45" }>
-             {t("mainButton")}
-          </Button>
-          
-      </div>
+      
     </div>
   )
 }

@@ -1,28 +1,17 @@
+import { initServerI18next, getT, getResources, generateI18nStaticParams, } from 'next-i18next/server';
+import { I18nProvider } from 'next-i18next/client';
+import Header from '@/components/Header';
+import React from 'react';
 
-import {
-  initServerI18next,
-  getT,
-  getResources,
-  generateI18nStaticParams,
-} from 'next-i18next/server'
-import { I18nProvider } from 'next-i18next/client'
-import i18nConfig from '../../../../i18n.config'
+import i18nConfig from '../../../../i18n.config';
 
-
-import { Noto_Sans_Arabic } from 'next/font/google'
-
-import React from 'react'
-import Header from '@/components/Header'
 
 export const metadata = {
   description: 'A blank template using Payload in a Next.js app.',
   title: 'Payload Blank Template',
 }
 
-const fontSans = Noto_Sans_Arabic({
-  subsets: ['arabic'],
-  variable: '--font-sans',
-})
+
 
 initServerI18next(i18nConfig)
 
@@ -42,7 +31,7 @@ export default async function RootLayout({
   const resources = getResources(i18n)
 
   return (
-    <html lang={lng} dir={lng=='ar'?"rtl":"ltr"} className={fontSans.variable}>
+    <html lang={lng} dir={lng=='ar'?"rtl":"ltr"} >
       <body>
         <I18nProvider language={lng} resources={resources}>
           <Header />
