@@ -8,6 +8,12 @@ import { useParams } from 'next/navigation'
 
 import { useT } from 'next-i18next/client'
 
+const navItems = [
+  { href: '/', label: 'Home', icon: Home },
+  { href: '/Products', label: 'Products', icon: Box },
+  { href: '/', label: 'Help', icon: HelpCircle },
+]
+
 const Sidebar = () => {
   const { t } = useT('common')
   const { lng } = useParams()
@@ -17,11 +23,28 @@ const Sidebar = () => {
 
   const closeSidebar = () => setOpen(false)
   const openSidebar = () => setOpen(true)
-  const homeHref = `/${locale}`
-  const productsHref = `/${locale}/Products`
+
+  const navLinks = navItems.map(({ href, label, icon: Icon }) => ({
+    href: `/${locale}${href}`,
+    label: t(label),
+    icon: Icon,
+  }))
 
   return (
-    <div>
+    <div className="flex items-center gap-3">
+      <nav className="hidden items-center gap-2 lg:flex">
+        {navLinks.map(({ href, label, icon: Icon }) => (
+          <Link
+            key={label}
+            href={href}
+            className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <Icon className="h-4 w-4" />
+            <span>{label}</span>
+          </Link>
+        ))}
+      </nav>
+
       <Button
         aria-expanded={open}
         aria-controls="mobile-sidebar"
@@ -29,6 +52,7 @@ const Sidebar = () => {
         variant="outline"
         type="button"
         onPointerDown={openSidebar}
+        className="lg:hidden"
         style={{ touchAction: 'manipulation' }}
       >
         <Menu className="h-4 w-4" />
@@ -72,31 +96,14 @@ const Sidebar = () => {
 
           <div className="p-4 ">
             <nav className="space-y-1">
-              <Button className="w-full justify-start" variant="ghost" asChild>
-                <Link href={homeHref} onClick={closeSidebar}>
-                  <Home className="mr-3 h-4 w-4" />
-                  {t('Home')}
-                </Link>
-              </Button>
-              <Button className="w-full justify-start" variant="ghost" asChild>
-                <Link href={productsHref} onClick={closeSidebar}>
-                  <Box className="mr-3 h-4 w-4" />
-                  {t('Products')}
-                </Link>
-              </Button>
-              <Button className="w-full justify-start" variant="ghost" asChild>
-                <Link href={productsHref} onClick={closeSidebar}>
-                  <FileText className="mr-3 h-4 w-4" />
-                  {t('Categories')} 
-                </Link>
-              </Button>
-
-              <Button className="w-full justify-start" variant="ghost" asChild>
-                <Link href={homeHref} onClick={closeSidebar}>
-                  <HelpCircle className="mr-3 h-4 w-4" />
-                  {t('Help')} 
-                </Link>
-              </Button>
+              {navLinks.map(({ href, label, icon: Icon }) => (
+                <Button key={label} className="w-full justify-start" variant="ghost" asChild>
+                  <Link href={href} onClick={closeSidebar}>
+                    <Icon className="mr-3 h-4 w-4" />
+                    {label}
+                  </Link>
+                </Button>
+              ))}
             </nav>
           </div>
         </aside>

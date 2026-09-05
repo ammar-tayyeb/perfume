@@ -176,10 +176,10 @@ export interface Product {
   id: number;
   title: string;
   subtitle?: string | null;
+  description?: string | null;
   price: number;
-  category?: string[] | null;
+  notes?: ('woody' | 'floral' | 'fresh' | 'fruity')[] | null;
   image?: (number | null) | Media;
-  notes?: string[] | null;
   size?: ('100ml' | '200ml' | '300ml') | null;
   updatedAt: string;
   createdAt: string;
@@ -310,10 +310,10 @@ export interface MediaSelect<T extends boolean = true> {
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
   subtitle?: T;
+  description?: T;
   price?: T;
-  category?: T;
-  image?: T;
   notes?: T;
+  image?: T;
   size?: T;
   updatedAt?: T;
   createdAt?: T;

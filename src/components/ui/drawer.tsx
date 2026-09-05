@@ -1,111 +1,44 @@
-'use client'
+"use client"
 
-import * as React from 'react'
-import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { X } from 'lucide-react'
-
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
-
-type DrawerContextValue = {
-  modal: boolean
-  swipeDirection: 'down' | 'up' | 'left' | 'right'
-}
-
-const DrawerContext = React.createContext<DrawerContextValue | null>(null)
-
-function useDrawer() {
-  const context = React.useContext(DrawerContext)
-
-  if (!context) {
-    throw new Error('useDrawer must be used within a Drawer.')
-  }
-
-  return context
-}
+import * as React from "react"
+import { cn } from "cn"
+import { Drawer as DrawerPrimitive } from "vaul"
 
 function Drawer({
-  modal = true,
-  swipeDirection = 'down',
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root> & {
-  swipeDirection?: 'down' | 'up' | 'left' | 'right'
-  showSwipeHandle?: boolean
-  snapPoints?: unknown
-}) {
-  const contextValue = React.useMemo(() => ({ modal, swipeDirection }), [modal, swipeDirection])
-
-  return (
-    <DrawerContext.Provider value={contextValue}>
-      <DialogPrimitive.Root data-slot="drawer" modal={modal} {...props} />
-    </DrawerContext.Provider>
-  )
+}: React.ComponentProps<typeof DrawerPrimitive.Root>) {
+  return <DrawerPrimitive.Root data-slot="drawer" {...props} />
 }
 
 function DrawerTrigger({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Trigger> & { render?: React.ReactNode }) {
-  if ('render' in props && props.render) {
-    const { render, ...triggerProps } = props as { render?: React.ReactNode }
-    return (
-      <DialogPrimitive.Trigger
-        asChild
-        data-slot="drawer-trigger"
-        {...(triggerProps as React.ComponentProps<typeof DialogPrimitive.Trigger>)}
-      >
-        {render}
-      </DialogPrimitive.Trigger>
-    )
-  }
-
-  return <DialogPrimitive.Trigger data-slot="drawer-trigger" {...props} />
+}: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
+  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
 }
 
-function DrawerPortal({ ...props }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
-  return <DialogPrimitive.Portal data-slot="drawer-portal" {...props} />
+function DrawerPortal({
+  ...props
+}: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
+  return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
 }
 
 function DrawerClose({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Close> & { render?: React.ReactNode }) {
-  if ('render' in props && props.render) {
-    const { render, ...closeProps } = props as { render?: React.ReactNode }
-    return (
-      <DialogPrimitive.Close
-        asChild
-        data-slot="drawer-close"
-        {...(closeProps as React.ComponentProps<typeof DialogPrimitive.Close>)}
-      >
-        {render}
-      </DialogPrimitive.Close>
-    )
-  }
-
-  return <DialogPrimitive.Close data-slot="drawer-close" {...props} />
+}: React.ComponentProps<typeof DrawerPrimitive.Close>) {
+  return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
 }
 
 function DrawerOverlay({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Overlay>) {
   return (
-    <DialogPrimitive.Overlay
+    <DrawerPrimitive.Overlay
       data-slot="drawer-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-black/40 backdrop-blur-sm transition-opacity duration-300 data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=open]:opacity-100',
-        className,
+        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+        className
       )}
-      {...props}
-    />
-  )
-}
-
-function DrawerSwipeHandle({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="drawer-swipe-handle"
-      aria-hidden="true"
-      className={cn('mx-auto h-1.5 w-12 rounded-full bg-muted', className)}
       {...props}
     />
   )
@@ -115,61 +48,60 @@ function DrawerContent({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content>) {
-  const { modal, swipeDirection } = useDrawer()
-
-  const sideClasses = {
-    down: 'inset-x-0 bottom-0 h-auto border-t data-[state=closed]:translate-y-full data-[state=open]:translate-y-0',
-    up: 'inset-x-0 top-0 h-auto border-b data-[state=closed]:-translate-y-full data-[state=open]:translate-y-0',
-    left: 'inset-y-0 left-0 h-full w-3/4 border-e sm:max-w-sm data-[state=closed]:-translate-x-full data-[state=open]:translate-x-0',
-    right:
-      'inset-y-0 right-0 h-full w-3/4 border-s sm:max-w-sm data-[state=closed]:translate-x-full data-[state=open]:translate-x-0',
-  } as const
-
+}: React.ComponentProps<typeof DrawerPrimitive.Content>) {
   return (
-    <DrawerPortal>
-      {modal ? <DrawerOverlay /> : null}
-      <DialogPrimitive.Content
+    <DrawerPortal data-slot="drawer-portal">
+      <DrawerOverlay />
+      <DrawerPrimitive.Content
         data-slot="drawer-content"
-        data-side={swipeDirection}
         className={cn(
-          'fixed z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg outline-none transition-[transform,opacity,box-shadow] duration-500 ease-out will-change-transform data-[state=closed]:pointer-events-none data-[state=closed]:scale-[0.98] data-[state=closed]:opacity-0 data-[state=open]:scale-100 data-[state=open]:opacity-100',
-          sideClasses[swipeDirection],
-          className,
+          "group/drawer-content fixed z-50 flex h-auto flex-col bg-background",
+          "data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-[80vh] data-[vaul-drawer-direction=top]:rounded-b-lg data-[vaul-drawer-direction=top]:border-b",
+          "data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-12 data-[vaul-drawer-direction=bottom]:max-h-[90vh] data-b[vaul-drawer-direction=bottom]:rounded-t-lg data-[vaul-drawer-direction=bottom]:border-t",
+          "data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:end-0 data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:border-s data-[vaul-drawer-direction=right]:sm:max-w-sm",
+          "data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:start-0 data-[vaul-drawer-direction=left]:w-full data-[vaul-drawer-direction=left]:border-e data-[vaul-drawer-direction=left]:sm:max-w-sm [vaul-drawer-direction=bottom]:m-16  ",
+          className
         )}
         {...props}
       >
+        <div className="mx-auto mt-4 hidden h-2 w-[100px] shrink-0 rounded-full bg-muted group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
         {children}
-      </DialogPrimitive.Content>
+      </DrawerPrimitive.Content>
     </DrawerPortal>
   )
 }
 
-function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
+function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-header"
-      className={cn('flex shrink-0 flex-col gap-1.5 p-4 pb-0', className)}
+      className={cn(
+        "flex flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:text-start",
+        className
+      )}
       {...props}
     />
   )
 }
 
-function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
+function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
-      className={cn('mt-auto flex shrink-0 flex-col gap-2 p-4 pt-0', className)}
+      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
       {...props}
     />
   )
 }
 
-function DrawerTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+function DrawerTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerPrimitive.Title>) {
   return (
-    <DialogPrimitive.Title
+    <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn('font-heading font-medium text-foreground', className)}
+      className={cn("font-semibold text-foreground", className)}
       {...props}
     />
   )
@@ -178,11 +110,11 @@ function DrawerTitle({ className, ...props }: React.ComponentProps<typeof Dialog
 function DrawerDescription({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Description>) {
   return (
-    <DialogPrimitive.Description
+    <DrawerPrimitive.Description
       data-slot="drawer-description"
-      className={cn('text-sm text-balance text-muted-foreground', className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   )
@@ -192,7 +124,6 @@ export {
   Drawer,
   DrawerPortal,
   DrawerOverlay,
-  DrawerSwipeHandle,
   DrawerTrigger,
   DrawerClose,
   DrawerContent,

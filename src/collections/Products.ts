@@ -1,4 +1,6 @@
-import { CollectionConfig } from 'payload'
+import { CollectionConfig } from 'payload';
+
+
 export const Products: CollectionConfig = {
   slug: 'products',
 
@@ -15,30 +17,31 @@ export const Products: CollectionConfig = {
       localized: true,
     },
     {
+      name : "description",
+      type : "textarea",
+      localized : true,
+    },
+    {
       name: 'price',
       type: 'number',
       required: true,
     },
     {
-      name: 'category',
+      name: 'notes',
       type: 'select',
       localized: true,
       hasMany: true,
 
-      options: [],
+      options: [
+        "woody" , "floral" , "fresh" , "fruity"
+      ],
     },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
     },
-    {
-      name: 'notes',
-      type: 'select',
-      options: [],
-      hasMany: true,
-      localized: true,
-    },
+   
     {
       name: 'size',
       type: 'select',
@@ -47,3 +50,5 @@ export const Products: CollectionConfig = {
     },
   ],
 }
+
+

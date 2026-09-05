@@ -7,12 +7,16 @@ import { Button } from './ui/button';
 
 const Header = () => {
   return (
-    <div className="relative z-50 flex justify-between items-center h-15 px-10 py-2 align-middle text-foreground ">
-      <Sidebar />
-      <Link className="text-2xl font-bold " href="/">
-        ESSENCE
-      </Link>
-      <Cart />
+    <div className="relative top-0 z-50  h-15 grid grid-cols-3 px-3 py-2 align-middle text-foreground md:px-6 lg:px-10">
+      <div className="flex items-center gap-4 lg:w-full lg:justify-start">
+        <Sidebar />
+      </div>
+            <Link className="text-2xl font-bold lg:order-first flex items-center justify-center lg:justify-start" href="/">
+            ESSENCE
+            </Link>
+        <div className=" flex items-center justify-end gap-4 lg:w-full lg:justify-end">
+            <Cart />
+        </div>
     </div>
   )
 }
