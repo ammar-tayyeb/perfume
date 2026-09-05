@@ -27,16 +27,27 @@ const Selections = async () => {
   const selections = data?.selections ?? []
 
   return (
-    <div className="mt-8 flex flex-col items-center">
-      <h2 className="text-2xl font-bold">Curated Selections</h2>
-      <span className="h-0.75 mt-2 block w-16 bg-black" />
+    <section className="container mx-auto  py-12 ">
+        <div>
+            <h3 className={"mb-2 text-center text-3xl font-bold tracking-wide text-foreground md:text-4xl xl:hidden"}>
+                Curated Essence
+            </h3>
+            <hr className="border-t border-gray-300" />
+        </div>
 
-      <div className="mt-4 flex w-full flex-wrap justify-around gap-y-8 ">
-        {selections.map((selection: PopulatedSelection) => (
-          <Selection selection={selection} key={selection.id} />
+
+
+      <div className="mt-6 flex flex-col gap-y-16 xl:snap-y xl:snap-mandatory">
+        {selections.map((selection: PopulatedSelection, index: number) => (
+          <Selection
+            selection={selection}
+            index={index}
+            key={selection.id || index}
+
+          />
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

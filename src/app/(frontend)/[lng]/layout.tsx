@@ -1,17 +1,16 @@
 import { initServerI18next, getT, getResources, generateI18nStaticParams, } from 'next-i18next/server';
 import { I18nProvider } from 'next-i18next/client';
 import Header from '@/components/Header';
+import type { Metadata } from 'next';
 import React from 'react';
 
 import i18nConfig from '../../../../i18n.config';
 
 
-export const metadata = {
+export const metadata: Metadata = {
   description: 'A blank template using Payload in a Next.js app.',
   title: 'Payload Blank Template',
 }
-
-
 
 initServerI18next(i18nConfig)
 
@@ -31,8 +30,8 @@ export default async function RootLayout({
   const resources = getResources(i18n)
 
   return (
-    <html lang={lng} dir={lng=='ar'?"rtl":"ltr"} >
-      <body>
+    <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
+      <body className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">
         <I18nProvider language={lng} resources={resources}>
           <Header />
           {children}
