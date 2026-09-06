@@ -1,6 +1,6 @@
 app = "perfume"
+
 [env]
-  DATABASE_URI = "file:./data/payload.db"
   NODE_ENV = "production"
 
 [mounts]

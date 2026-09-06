@@ -1,4 +1,7 @@
+export const dynamic = 'force-dynamic'
 import '@/app/(frontend)/styles.css';
+
+
 
 import HeroSection from '@/components/HeroSection';
 import Selections from '@/components/Selections';
