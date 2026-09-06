@@ -7,6 +7,7 @@ const ProductsFilter = async (ProductsData: any) => {
   const { t } = await getT('products')
 
   const products = ProductsData.ProductsData
+  {console.log('ProductsData', ProductsData)}
 
   return (
     <>

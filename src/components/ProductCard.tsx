@@ -6,6 +6,7 @@ import ProductDetailesDialog from './ProductDetailesDialog'
 const ProductCard = (ProductData: any) => {
   const Data = ProductData.ProductData
 
+  {console.log('Data', Data)}
   return (
     <div className="" onClick={() => {}}>
       <div
