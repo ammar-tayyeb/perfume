@@ -36,7 +36,7 @@ const Selection = ({ selection, index }: { selection: PopulatedSelection; index:
         <Image
           src={selection.image?.url ?? ''}
           alt={selection.image?.alt || selection.selectionTitle}
-          unoptimized={true}
+          priority
           fill
           className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         />

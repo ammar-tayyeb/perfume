@@ -1,4 +1,5 @@
-import type { GlobalConfig } from 'payload'
+import type { GlobalConfig } from 'payload';
+
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -10,10 +11,16 @@ export const HomePage: GlobalConfig = {
       localized: true,
     },
     {
-      name: 'mainImage',
+      name: 'mainVideo',
       type: 'upload',
       relationTo: 'media',
       required: true,
+    },
+    {
+        name: 'HeroPreloadImage',
+        type: 'upload',
+        relationTo: 'media',
+        required: true,
     },
     {
       name: 'subtitle',

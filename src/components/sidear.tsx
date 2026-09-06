@@ -53,6 +53,8 @@ const Sidebar = () => {
         type="button"
         onPointerDown={openSidebar}
         className="lg:hidden"
+        name='burgerMenu'
+        aria-label="Open navigation"
         style={{ touchAction: 'manipulation' }}
       >
         <Menu className="h-4 w-4" />

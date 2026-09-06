@@ -20,7 +20,7 @@ const Cart = () => {
   return (
     <Drawer direction={isRtl ? 'left' : 'right'} >
       <DrawerTrigger asChild>
-        <Button variant="outline">
+        <Button variant="outline" name="cart" aria-label='open cart'>
           <Handbag className="h-4 w-4 text-foreground" />
         </Button>
       </DrawerTrigger>

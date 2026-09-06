@@ -10,33 +10,41 @@ import Image from 'next/image'
 const HeroSection = async () => {
   // ✅ داخل الـ component — يشتغل وقت الـ request فقط
   const payload = await getPayload({ config })
-  const content = await payload.findGlobal({
-    slug: 'home-page',
-    locale: 'en',
-    fallbackLocale: false,
-    depth: 1,
-  }).catch(() => null)  // ✅ لا تكسر لو الجدول فارغ
+  const content = (await payload
+    .findGlobal({
+      slug: 'home-page',
+      locale: 'en',
+      fallbackLocale: false,
+      depth: 1,
+    })
+    .catch(() => null)) as {
+    slogan: string
+    subtitle?: string | null
+    mainVideo?: Media | null
+    HeroPreloadImage?: Media | null
+  } | null // ✅ لا تكسر لو الجدول فارغ
 
   const { t } = await getT('common')
 
   // ✅ لو الـ DB فارغة، ارجع null بدون ما تكسر
   if (!content) return null
 
-  const image: Media | null = content?.mainImage as Media | null
-  const isVideo = image?.mimeType?.startsWith('video/')
-  console.log('image', content)
+  const video: Media | null = content?.mainVideo as Media | null
+  const posterImage: Media | null = content?.HeroPreloadImage as Media | null
+  const isVideo = video?.mimeType?.startsWith('video/')
 
   return (
     <div className="relative z-0 m-0 flex h-[75vh] lg:h-[calc(100vh-80px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 xl:snap-start">
-      {image?.url && isVideo ? (
+      {video?.url && isVideo ? (
         <HeroVideo
-          src={image.url}
+          src={video.url}
+          poster={posterImage?.url ?? undefined}
           className="pointer-events-none absolute inset-0 h-full w-full rounded-xl object-cover object-center"
         />
-      ) : image?.url ? (
+      ) : posterImage?.url ? (
         <Image
-          src={image.url}
-          alt={image.alt ?? ''}
+          src={posterImage.url}
+          alt={posterImage.alt ?? ''}
           fill
           priority
           className="pointer-events-none rounded-xl object-cover object-center"

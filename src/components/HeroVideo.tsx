@@ -4,10 +4,11 @@ import { useEffect, useRef } from 'react'
 
 type HeroVideoProps = {
   src: string
+  poster?: string
   className?: string
 }
 
-export default function HeroVideo({ src, className }: HeroVideoProps) {
+export default function HeroVideo({ src, poster, className }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function HeroVideo({ src, className }: HeroVideoProps) {
       playsInline
       controls={false}
       className={className}
+      poster={poster}
     />
   )
 }
