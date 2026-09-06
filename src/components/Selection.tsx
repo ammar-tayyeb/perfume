@@ -38,7 +38,8 @@ const Selection = ({ selection, index }: { selection: PopulatedSelection; index:
           alt={selection.image?.alt || selection.selectionTitle}
           priority
           fill
-          
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+
           className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         />
       </motion.div>
