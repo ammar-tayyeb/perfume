@@ -50,7 +50,7 @@ const HeroSection = async () => {
           className="pointer-events-none rounded-xl object-cover object-center"
         />
       ) : null}
-      <h2 className="absolute bottom-1/3 text-2xl font-semibold text-background text-center w-full md:text-4xl lg:text-6xl">
+      <h2 className="absolute bottom-1/3 text-2xl font-semibold text-foreground text-center w-full md:text-4xl lg:text-6xl">
         {content.slogan}
       </h2>
       <p className="absolute bottom-1/5 text-[1.2em] text-center text-secondary-foreground left-1/2 transform -translate-x-1/2 w-70 sm:w-120 md:w-140 md:text-lg lg:w-160 lg:text-xl">

@@ -51,7 +51,9 @@ export default async function RootLayout({
   return (
     <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
       <head>
-        {preloadImage?.url ? <link rel="preload" as="image" href={preloadImage.url} /> : null}
+        {preloadImage?.url ? (
+          <link rel="preload" as="image" href={preloadImage.url} fetchPriority="high" />
+        ) : null}
       </head>
       <body className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">
         <I18nProvider language={lng} resources={resources}>

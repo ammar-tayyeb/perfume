@@ -1,12 +1,14 @@
 'use client'
 import Image from 'next/image'
-import { Button } from './ui/button'
-import ProductDetailesDialog from './ProductDetailesDialog'
+import dynamic from 'next/dynamic'
+
+const ProductDetailesDialog = dynamic(() => import('./ProductDetailesDialog'), {
+  ssr: false,
+})
 
 const ProductCard = (ProductData: any) => {
   const Data = ProductData.ProductData
 
-  {console.log('Data', Data)}
   return (
     <div className="" onClick={() => {}}>
       <div
@@ -15,7 +17,7 @@ const ProductCard = (ProductData: any) => {
         <Image src={Data.image.url} alt={Data.title} fill className="object-cover rounded-2xl " />
         {/* the Details Bar Over The Image */}
         <div className="absolute top-3 left-3   ">
-          <ProductDetailesDialog  product={Data} />
+          <ProductDetailesDialog product={Data} />
         </div>
       </div>
       <div className=" h-10 w-full bottom-0  rounded-b-2xl backdrop-blur-xs  p-4 flex flex-co gap-2 ">
@@ -34,6 +36,3 @@ const ProductCard = (ProductData: any) => {
 }
 
 export default ProductCard
-
-
-

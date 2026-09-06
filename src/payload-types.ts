@@ -365,7 +365,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface HomePage {
   id: number;
   slogan: string;
-  mainImage: number | Media;
+  mainVideo: number | Media;
+  HeroPreloadImage: number | Media;
   subtitle?: string | null;
   selections?:
     | {
@@ -384,7 +385,8 @@ export interface HomePage {
  */
 export interface HomePageSelect<T extends boolean = true> {
   slogan?: T;
-  mainImage?: T;
+  mainVideo?: T;
+  HeroPreloadImage?: T;
   subtitle?: T;
   selections?:
     | T
