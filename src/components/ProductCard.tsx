@@ -34,3 +34,6 @@ const ProductCard = (ProductData: any) => {
 }
 
 export default ProductCard
+
+
+
