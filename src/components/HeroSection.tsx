@@ -24,6 +24,7 @@ const HeroSection = async () => {
 
   const image: Media | null = content?.mainImage as Media | null
   const isVideo = image?.mimeType?.startsWith('video/')
+  console.log('image', content)
 
   return (
     <div className="relative z-0 m-0 flex h-[75vh] lg:h-[calc(100vh-80px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 xl:snap-start">

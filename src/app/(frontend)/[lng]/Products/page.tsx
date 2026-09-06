@@ -11,7 +11,7 @@ const page = async () => {
     .find({
       collection: 'products',
       locale: 'en',
-      depth: 2,
+      depth: 1,
     })
     .catch(() => ({ docs: [] })) // ✅ لو الـ DB فارغة ارجع array فارغ
 
