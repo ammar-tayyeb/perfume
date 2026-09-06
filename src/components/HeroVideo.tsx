@@ -15,6 +15,12 @@ export default function HeroVideo({ src, poster, className }: HeroVideoProps) {
     const video = videoRef.current
     if (!video) return
 
+    const tryPlay = () => {
+      void video.play().catch(() => {
+        // Autoplay can still be blocked on some browsers; the poster remains visible.
+      })
+    }
+
     const handleEnded = () => {
       video.pause()
       if (Number.isFinite(video.duration)) {
@@ -22,9 +28,12 @@ export default function HeroVideo({ src, poster, className }: HeroVideoProps) {
       }
     }
 
+    video.addEventListener('canplay', tryPlay)
     video.addEventListener('ended', handleEnded)
+    tryPlay()
 
     return () => {
+      video.removeEventListener('canplay', tryPlay)
       video.removeEventListener('ended', handleEnded)
     }
   }, [])
@@ -35,7 +44,9 @@ export default function HeroVideo({ src, poster, className }: HeroVideoProps) {
       src={src}
       muted
       autoPlay
+      loop
       playsInline
+      preload="auto"
       controls={false}
       className={className}
       poster={poster}

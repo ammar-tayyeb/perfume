@@ -1,8 +1,13 @@
-export const dynamic = 'force-dynamic'
-import type { HomePage, Media } from '@/payload-types'
-import config from '@payload-config'
-import { getPayload } from 'payload'
-import Selection from './Selection'
+import type { HomePage, Media } from '@/payload-types';
+import config from '@payload-config';
+import { getPayload } from 'payload';
+import dynamic from 'next/dynamic';
+
+
+const  Selection = dynamic(() => import('./Selection'), {
+    ssr: false, // Disable server-side rendering for this component
+})
+
 
 type PopulatedSelection = {
   id: string

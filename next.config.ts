@@ -21,11 +21,28 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    optimizePackageImports: [
+      'lucide-react',
+      '@radix-ui/react-dialog',
+      '@radix-ui/react-slot',
+      'clsx',
+      'tailwind-merge',
+      'react-i18next',
+      'i18next',
+    ],
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
       '.js': ['.ts', '.tsx', '.js', '.jsx'],
       '.mjs': ['.mts', '.mjs'],
+    }
+
+    webpackConfig.optimization = {
+      ...webpackConfig.optimization,
+      usedExports: true,
+      sideEffects: true,
     }
 
     return webpackConfig
