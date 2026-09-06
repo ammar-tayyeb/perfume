@@ -46,7 +46,7 @@ export default function HeroVideo({ src, poster, className }: HeroVideoProps) {
       autoPlay
       loop={false}
       playsInline
-      preload="auto"
+      preload="none"
       controls={false}
       className={className}
       poster={poster}
