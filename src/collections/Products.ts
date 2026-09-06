@@ -41,14 +41,23 @@ export const Products: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
     },
-   
+    {
+        name: 'secondaryImage',
+        type: 'array',
+        fields: [
+          {
+            name: 'image',
+            type: 'upload',
+            relationTo: 'media',
+          },
+        ],
+    },
+
     {
       name: 'size',
       type: 'select',
       options: ['100ml', '200ml', '300ml'],
-      
+
     },
   ],
 }
-
-
