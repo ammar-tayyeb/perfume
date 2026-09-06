@@ -7,11 +7,13 @@ import { getPayload } from 'payload'
 const page = async () => {
   // ✅ داخل الـ component
   const payload = await getPayload({ config })
-  const { docs: Products } = await payload.find({
-    collection: 'products',
-    locale: 'en',
-    depth: 2,
-  }).catch(() => ({ docs: [] }))  // ✅ لو الـ DB فارغة ارجع array فارغ
+  const { docs: Products } = await payload
+    .find({
+      collection: 'products',
+      locale: 'en',
+      depth: 2,
+    })
+    .catch(() => ({ docs: [] })) // ✅ لو الـ DB فارغة ارجع array فارغ
 
   return (
     <div className="bg-background py-2">
