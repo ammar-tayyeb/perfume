@@ -34,7 +34,7 @@ const Cart = () => {
         <DrawerFooter>
           <Button>Checkout</Button>
           <DrawerClose>
-            <Button>Continue Shopping</Button>
+            <Button >Continue Shopping</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
