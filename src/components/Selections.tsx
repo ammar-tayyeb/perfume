@@ -1,3 +1,5 @@
+
+export const dynamic = 'force-dynamic'
 import type { HomePage, Media } from '@/payload-types';
 import config from '@payload-config';
 import { getPayload } from 'payload';

@@ -1,4 +1,6 @@
+export const dynamic = 'force-dynamic'
 import '@/app/(frontend)/styles.css';
+
 
 import ProductsFilter from '@/components/ProductsFilter';
 import config from '@payload-config';

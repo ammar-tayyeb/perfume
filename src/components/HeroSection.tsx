@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import { Button } from '@/components/ui/button';
 import HeroVideo from '@/components/HeroVideo';
 import type { Media } from '@/payload-types';

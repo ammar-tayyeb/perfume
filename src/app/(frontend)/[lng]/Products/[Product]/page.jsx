@@ -1,6 +1,8 @@
+export const dynamic = 'force-dynamic'
 import '@/app/(frontend)/styles.css';
 
 import React from 'react';
+
 
 
 const Product = () => {
