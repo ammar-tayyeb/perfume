@@ -180,6 +180,12 @@ export interface Product {
   price: number;
   notes?: ('woody' | 'floral' | 'fresh' | 'fruity')[] | null;
   image?: (number | null) | Media;
+  secondaryImage?:
+    | {
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   size?: ('100ml' | '200ml' | '300ml') | null;
   updatedAt: string;
   createdAt: string;
@@ -314,6 +320,12 @@ export interface ProductsSelect<T extends boolean = true> {
   price?: T;
   notes?: T;
   image?: T;
+  secondaryImage?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   size?: T;
   updatedAt?: T;
   createdAt?: T;
