@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import { initServerI18next, getT, getResources, generateI18nStaticParams, } from 'next-i18next/server';
 import { I18nProvider } from 'next-i18next/client';
 import Header from '@/components/Header';
