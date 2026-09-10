@@ -1,7 +1,8 @@
-import { withPayload } from '@payloadcms/next/withPayload'
-import type { NextConfig } from 'next'
-import { fileURLToPath } from 'url'
-import path from 'path'
+import { withPayload } from '@payloadcms/next/withPayload';
+import type { NextConfig } from 'next';
+import { fileURLToPath } from 'url';
+import path from 'path';
+
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -31,6 +32,7 @@ const nextConfig: NextConfig = {
       'react-i18next',
       'i18next',
     ],
+    optimizeCss: true,
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
