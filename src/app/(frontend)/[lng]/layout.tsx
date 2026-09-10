@@ -53,9 +53,6 @@ export default async function RootLayout({
 
   return (
     <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
-        <SpeedInsights />
-        <Analytics/>
-
       <body>
         <I18nProvider language={lng} resources={resources}>
           <main className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">
@@ -63,6 +60,8 @@ export default async function RootLayout({
             {children}
           </main>
         </I18nProvider>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   )
