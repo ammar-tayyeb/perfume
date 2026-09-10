@@ -22,7 +22,7 @@ const Selection = ({ selection, index }: { selection: PopulatedSelection; index:
       whileInView={{ opacity: 1, y: 0, x: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.9, ease: smoothEase }}
-      className={`flex h-[calc(100vh-120px)] w-full flex-col items-center gap-8 xl:snap-start xl:gap-12 ${
+      className={`flex h-[calc(100vh-120px)] w-full flex-col items-center gap-8 snap-start xl:gap-12 ${
         isEven ? 'xl:flex-row-reverse' : 'xl:flex-row'
       } `}
     >

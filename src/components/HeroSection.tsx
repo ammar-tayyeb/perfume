@@ -34,7 +34,7 @@ const HeroSection = async () => {
   const isVideo = video?.mimeType?.startsWith('video/')
 
   return (
-    <div className="relative z-0 m-0 flex h-[75vh] lg:h-[calc(100vh-80px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 xl:snap-start">
+    <div className="relative z-0 m-0 flex h-[75vh] lg:h-[calc(100vh-80px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 snap-start">
       {video?.url && isVideo ? (
         <HeroVideo
           src={video.url}
