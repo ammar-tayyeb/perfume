@@ -13,6 +13,8 @@ import type { Metadata } from 'next'
 import React from 'react'
 import type { Media } from '@/payload-types'
 
+import { SpeedInsights } from "@vercel/speed-insights/next"
+
 import i18nConfig from '../../../../i18n.config'
 
 export const metadata: Metadata = {
@@ -50,7 +52,7 @@ export default async function RootLayout({
 
   return (
     <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
-      
+
       <body>
         <I18nProvider language={lng} resources={resources}>
           <main className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">

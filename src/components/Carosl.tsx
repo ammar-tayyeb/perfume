@@ -1,7 +1,12 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, } from '@/components/ui/carousel';
-import Autoplay from 'embla-carousel-autoplay';
-import Image from 'next/image';
-
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import Autoplay from 'embla-carousel-autoplay'
+import Image from 'next/image'
 
 const Carosl = ({ product }: { product: any }) => {
   return (
@@ -25,6 +30,7 @@ const Carosl = ({ product }: { product: any }) => {
               height={400}
               src={product.image.url}
               alt="Image"
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="w-full h-full object-cover"
             />
           </div>
@@ -37,6 +43,7 @@ const Carosl = ({ product }: { product: any }) => {
                 height={400}
                 src={item.image.url}
                 alt="Image"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="w-full h-full object-cover object-center"
               />
             </div>
