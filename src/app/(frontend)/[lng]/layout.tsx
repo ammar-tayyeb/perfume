@@ -55,10 +55,12 @@ export default async function RootLayout({
           <link rel="preload" as="image" href={preloadImage.url} fetchPriority="high" />
         ) : null}
       </head>
-      <body className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">
+      <body>
         <I18nProvider language={lng} resources={resources}>
-          <Header />
-          <main>{children}</main>
+          <main className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">
+            <Header />
+            {children}
+          </main>
         </I18nProvider>
       </body>
     </html>
