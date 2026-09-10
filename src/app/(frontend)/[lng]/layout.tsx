@@ -14,6 +14,7 @@ import React from 'react'
 import type { Media } from '@/payload-types'
 
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 
 import i18nConfig from '../../../../i18n.config'
 
@@ -52,6 +53,8 @@ export default async function RootLayout({
 
   return (
     <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
+        <SpeedInsights />
+        <Analytics/>
 
       <body>
         <I18nProvider language={lng} resources={resources}>
