@@ -46,15 +46,11 @@ export default async function RootLayout({
     })
     .catch(() => null)) as { HeroPreloadImage?: Media | null } | null
 
-  const preloadImage = homePage?.HeroPreloadImage as Media | null
+//   const preloadImage = homePage?.HeroPreloadImage as Media | null
 
   return (
     <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
-      <head>
-        {preloadImage?.url ? (
-          <link rel="preload" as="image" href={preloadImage.url} fetchPriority="high" />
-        ) : null}
-      </head>
+      
       <body>
         <I18nProvider language={lng} resources={resources}>
           <main className="flex h-full flex-col overflow-y-scroll bg-background  scrollbar-gutter-stable">
