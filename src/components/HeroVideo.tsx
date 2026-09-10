@@ -1,55 +1,79 @@
 'use client'
-
+import type { Media } from '@/payload-types'
+import { useMediaQuery } from '@/hooks/use-media-query'
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 
+// 1. صلّح الـ Type
 type HeroVideoProps = {
-  src: string
-  poster?: string
+  content?: {
+    mainVideo?: Media | number | null
+    HeroPreloadImage?: Media | number | null
+  } | null
   className?: string
 }
 
-export default function HeroVideo({ src, poster, className }: HeroVideoProps) {
+export default function HeroVideo({ content, className }: HeroVideoProps) {
+  const isMobile = useMediaQuery('(max-width: 768px)')
+
+  // 2. غيّر اسم الـ variable لتجنب التعارض
+  const videoMedia: Media | null = content?.mainVideo as Media | null
+  const posterImage: Media | null = content?.HeroPreloadImage as Media | null
+
+  const isVideo = videoMedia?.mimeType?.startsWith('video/')
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
+    const videoEl = videoRef.current  // 3. اسم مختلف = أوضح
+    if (!videoEl) return
 
     const tryPlay = () => {
-      void video.play().catch(() => {
-        // Autoplay can still be blocked on some browsers; the poster remains visible.
-      })
+      void videoEl.play().catch(() => {})
     }
 
     const handleEnded = () => {
-      video.pause()
-      if (Number.isFinite(video.duration)) {
-        video.currentTime = video.duration
+      videoEl.pause()
+      if (Number.isFinite(videoEl.duration)) {
+        videoEl.currentTime = videoEl.duration
       }
     }
 
-    video.addEventListener('canplay', tryPlay)
-    video.addEventListener('ended', handleEnded)
+    videoEl.addEventListener('canplay', tryPlay)
+    videoEl.addEventListener('ended', handleEnded)
     tryPlay()
 
     return () => {
-      video.removeEventListener('canplay', tryPlay)
-      video.removeEventListener('ended', handleEnded)
+      videoEl.removeEventListener('canplay', tryPlay)
+      videoEl.removeEventListener('ended', handleEnded)
     }
   }, [])
 
   return (
-    <video
-      ref={videoRef}
-      src={src}
-      muted
-      autoPlay
-      loop={false}
-      playsInline
-      preload="none"
-      controls={false}
-      className={className}
-      poster={poster}
-    />
+    <div>
+      {/* 4. المنطق الصح — ! قبل isMobile */}
+      {isVideo && !isMobile ? (
+        <video
+          ref={videoRef}
+          src={videoMedia?.url ?? ''}
+          muted
+          autoPlay
+          loop={false}
+          playsInline
+          preload="none"
+          controls={false}
+          className={className}
+          poster={posterImage?.url ?? undefined}
+        />
+      ) : (
+        <Image
+          src={posterImage?.url ?? ''}
+          alt="Hero Image"
+          className={className}
+          fill
+          priority   
+          style={{ objectFit: 'cover' }}
+        />
+      )}
+    </div>
   )
 }

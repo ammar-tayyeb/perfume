@@ -29,27 +29,13 @@ const HeroSection = async () => {
   // ✅ لو الـ DB فارغة، ارجع null بدون ما تكسر
   if (!content) return null
 
-  const video: Media | null = content?.mainVideo as Media | null
-  const posterImage: Media | null = content?.HeroPreloadImage as Media | null
-  const isVideo = video?.mimeType?.startsWith('video/')
+
 
   return (
     <div className="relative z-0 m-0 flex h-[75vh] lg:h-[calc(100vh-80px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 snap-start">
-      {video?.url && isVideo ? (
-        <HeroVideo
-          src={video.url}
-          poster={posterImage?.url ?? undefined}
-          className="pointer-events-none absolute inset-0 h-full w-full rounded-xl object-cover object-center"
-        />
-      ) : posterImage?.url ? (
-        <Image
-          src={posterImage.url}
-          alt={posterImage.alt ?? ''}
-          fill
-          priority
-          className="pointer-events-none rounded-xl object-cover object-center"
-        />
-      ) : null}
+
+        <HeroVideo content={content} className="absolute top-0 left-0 z-0 h-full w-full object-cover" />
+
       <h2 className="absolute bottom-1/3 text-2xl font-semibold text-foreground text-center w-full md:text-4xl lg:text-6xl">
         {content.slogan}
       </h2>
