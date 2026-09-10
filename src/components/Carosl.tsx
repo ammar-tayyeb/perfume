@@ -8,7 +8,7 @@ const Carosl = ({ product }: { product: any }) => {
     <Carousel
       plugins={[
         Autoplay({
-          delay: 3000,
+          delay: 3500,
         }),
       ]}
       opts={{
@@ -37,7 +37,7 @@ const Carosl = ({ product }: { product: any }) => {
                 height={400}
                 src={item.image.url}
                 alt="Image"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </CarouselItem>
