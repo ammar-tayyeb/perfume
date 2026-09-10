@@ -14,7 +14,13 @@ const ProductCard = (ProductData: any) => {
       <div
         className={`relative aspect-2.5/3 overflow-hidden shadow-lg rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl `}
       >
-        <Image src={Data.image.url} alt={Data.title} fill className="object-cover rounded-2xl "  />
+        <Image
+          src={Data.image.url}
+          alt={Data.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          className="object-cover rounded-2xl "
+        />
         {/* the Details Bar Over The Image */}
         <div className="absolute top-3 left-3   ">
           <ProductDetailesDialog product={Data} />
