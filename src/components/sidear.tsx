@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { FileText, HelpCircle, Home, Menu, Box } from 'lucide-react'
+import {  HelpCircle, Home, Menu, Box } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useParams } from 'next/navigation'
 
@@ -65,6 +65,7 @@ const Sidebar = () => {
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!open}
+        inert={!open ? '' : undefined}
       >
         <button
           aria-label="Close navigation"
