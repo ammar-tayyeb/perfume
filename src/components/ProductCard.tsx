@@ -20,7 +20,7 @@ const ProductCard = ({ProductData, index} : {ProductData: any, index: number}) =
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           className="object-cover rounded-2xl "
-          priority={index < 4}
+        //   priority={index < 4}
         />
         {/* the Details Bar Over The Image */}
         <div className="absolute top-3 left-3   ">
