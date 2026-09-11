@@ -22,8 +22,8 @@ const ProductsFilter = async (ProductsData: any) => {
         </p>
         {/* The Products Grid  */}
         <div className="grid grid-cols-2 md:grid-cols-3  lg:grid-cols-4 gap-6 gap-y-10 my-10">
-          {products.map((product: any) => (
-            <ProductCard ProductData={product} key={product.id} />
+          {products.map((product: any , index: number) => (
+            <ProductCard ProductData={product} index={index} key={product.id} />
           ))}
         </div>
       </div>
