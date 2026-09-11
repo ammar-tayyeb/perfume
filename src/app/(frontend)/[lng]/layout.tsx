@@ -52,9 +52,9 @@ export default async function RootLayout({
 //   const preloadImage = homePage?.HeroPreloadImage as Media | null
 
   return (
-    <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
-        <SpeedInsights />
+      <html lang={lng} dir={lng == 'ar' ? 'rtl' : 'ltr'}>
         <Analytics/>
+        <SpeedInsights />
 
       <body>
         <I18nProvider language={lng} resources={resources}>
