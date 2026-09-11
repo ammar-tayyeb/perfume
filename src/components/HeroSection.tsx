@@ -1,12 +1,10 @@
 export const dynamic = 'force-dynamic'
-import { Button } from '@/components/ui/button'
 import HeroVideo from '@/components/HeroVideo'
 import type { Media } from '@/payload-types'
-import { getT } from 'next-i18next/server'
+
 import config from '@payload-config'
 import { getPayload } from 'payload'
-import Image from 'next/image'
-import { redirect } from 'next/navigation'
+import ShopnowButton from './ShopnowButton'
 
 const HeroSection = async () => {
   // ✅ داخل الـ component — يشتغل وقت الـ request فقط
@@ -25,17 +23,15 @@ const HeroSection = async () => {
     HeroPreloadImage?: Media | null
   } | null // ✅ لا تكسر لو الجدول فارغ
 
-  const { t } = await getT('common')
-
   // ✅ لو الـ DB فارغة، ارجع null بدون ما تكسر
   if (!content) return null
 
-
-
   return (
     <div className="relative z-0 m-0 flex h-[75vh] lg:h-[calc(100vh-80px)] w-full flex-col items-stretch justify-end gap-8 overflow-hidden rounded-xl px-4 py-18 snap-start">
-
-        <HeroVideo content={content} className="absolute top-0 left-0 z-0 h-full w-full object-cover" />
+      <HeroVideo
+        content={content}
+        className="absolute top-0 left-0 z-0 h-full w-full object-cover"
+      />
 
       <h2 className="absolute bottom-1/3 text-2xl font-semibold text-foreground text-center w-full md:text-4xl lg:text-6xl">
         {content.slogan}
@@ -43,10 +39,7 @@ const HeroSection = async () => {
       <p className="absolute bottom-1/5 text-[1.2em] text-center text-secondary-foreground left-1/2 transform -translate-x-1/2 w-70 sm:w-120 md:w-140 md:text-lg lg:w-160 lg:text-xl">
         {content.subtitle}
       </p>
-      <Button className="bg-primary h-10 absolute bottom-1/10 text-primary-foreground delay-150 duration-300 ease-in-out hover:bg-primary/90 hover:w-45 w-40 mx-auto left-0 right-0"  >
-     { redirect('/Products')}
-        {t('shop-now')}
-      </Button>
+      <ShopnowButton />
     </div>
   )
 }
