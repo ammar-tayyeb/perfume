@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react";
+// hooks/use-media-query.ts
+import { useState, useEffect } from 'react';
 
 
-export function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(false)
+export function useMediaQuery(query: string): boolean | null {
+  // ✅ null = ما نعرف بعد (SSR / أول render)
+  const [matches, setMatches] = useState<boolean | null>(null)
 
   useEffect(() => {
-    const media = window.matchMedia(query)
-    setMatches(media.matches)
-    const listener = () => setMatches(media.matches)
-    media.addEventListener("change", listener)
-    return () => media.removeEventListener("change", listener)
+    const mq = window.matchMedia(query)
+    setMatches(mq.matches)
+
+    const handler = (e: MediaQueryListEvent) => setMatches(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
   }, [query])
 
   return matches

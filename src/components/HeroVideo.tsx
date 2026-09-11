@@ -4,7 +4,6 @@ import { useMediaQuery } from '@/hooks/use-media-query'
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 
-// 1. صلّح الـ Type
 type HeroVideoProps = {
   content?: {
     mainVideo?: Media | number | null
@@ -16,7 +15,6 @@ type HeroVideoProps = {
 export default function HeroVideo({ content, className }: HeroVideoProps) {
   const isMobile = useMediaQuery('(max-width: 768px)')
 
-  // 2. غيّر اسم الـ variable لتجنب التعارض
   const videoMedia: Media | null = content?.mainVideo as Media | null
   const posterImage: Media | null = content?.HeroPreloadImage as Media | null
 
@@ -24,7 +22,7 @@ export default function HeroVideo({ content, className }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
   useEffect(() => {
-    const videoEl = videoRef.current  // 3. اسم مختلف = أوضح
+    const videoEl = videoRef.current
     if (!videoEl) return
 
     const tryPlay = () => {
@@ -48,9 +46,23 @@ export default function HeroVideo({ content, className }: HeroVideoProps) {
     }
   }, [])
 
+  // ✅ الإضافة الوحيدة — null = SSR أو أول render = اعرض الصورة
+  if (isMobile === null) {
+    return (
+      <Image
+        src={posterImage?.url ?? ''}
+        alt="Hero Image"
+        className={className}
+        fill
+        priority
+        sizes="100vw"
+        style={{ objectFit: 'cover' }}
+      />
+    )
+  }
+
   return (
     <div>
-      {/* 4. المنطق الصح — ! قبل isMobile */}
       {isVideo && !isMobile ? (
         <video
           ref={videoRef}
