@@ -6,7 +6,7 @@ const ProductDetailesDialog = dynamic(() => import('./ProductDetailesDialog'), {
   ssr: false,
 })
 
-const ProductCard = (ProductData: any , index: number) => {
+const ProductCard = ({ProductData, index} : {ProductData: any, index: number}) => {
   const Data = ProductData.ProductData
 
   return (
