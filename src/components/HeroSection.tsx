@@ -6,6 +6,7 @@ import { getT } from 'next-i18next/server'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import Image from 'next/image'
+import { redirect } from 'next/navigation'
 
 const HeroSection = async () => {
   // ✅ داخل الـ component — يشتغل وقت الـ request فقط
@@ -42,7 +43,8 @@ const HeroSection = async () => {
       <p className="absolute bottom-1/5 text-[1.2em] text-center text-secondary-foreground left-1/2 transform -translate-x-1/2 w-70 sm:w-120 md:w-140 md:text-lg lg:w-160 lg:text-xl">
         {content.subtitle}
       </p>
-      <Button className="bg-primary h-10 absolute bottom-1/10 text-primary-foreground delay-150 duration-300 ease-in-out hover:bg-primary/90 hover:w-45 w-40 mx-auto left-0 right-0">
+      <Button className="bg-primary h-10 absolute bottom-1/10 text-primary-foreground delay-150 duration-300 ease-in-out hover:bg-primary/90 hover:w-45 w-40 mx-auto left-0 right-0"  >
+     { redirect('/Products')}
         {t('shop-now')}
       </Button>
     </div>
