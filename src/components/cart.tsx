@@ -12,29 +12,31 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer'
+import {useMediaQuery} from '@/hooks/use-media-query'
 
 const Cart = () => {
   const { lng } = useParams()
   const isRtl = lng === 'ar'
+  const isMobile = useMediaQuery('(max-width: 768px)')
 
   return (
-    <Drawer direction={isRtl ? 'left' : 'right'} >
+    <Drawer direction={isMobile ? 'bottom' : isRtl ? 'left' : 'right'}>
       <DrawerTrigger asChild>
         <Button variant="outline" name="cart" aria-label='open cart'>
           <Handbag className="h-4 w-4 text-foreground" />
         </Button>
       </DrawerTrigger>
-      <DrawerContent className=" ">
+      <DrawerContent className=" h-screen sm:h-auto m-4 rounded-2xl after:h-0 after:w-0">
         <DrawerHeader>
-          <DrawerTitle>
+          <DrawerTitle className='text-start'>
             Cart <span>(0)</span>
           </DrawerTitle>
         </DrawerHeader>
 
-        <DrawerFooter>
+        <DrawerFooter  >
           <Button>Checkout</Button>
-          <DrawerClose>
-            <Button >Continue Shopping</Button>
+          <DrawerClose asChild>
+            <Button variant="outline" className="text-foreground hover:bg-accent" >Continue Shopping</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
