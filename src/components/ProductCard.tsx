@@ -1,6 +1,6 @@
-'use client'
-import Image from 'next/image'
-import dynamic from 'next/dynamic'
+import dynamic from 'next/dynamic';
+import Image from 'next/image';
+
 
 const ProductDetailesDialog = dynamic(() => import('./ProductDetailesDialog'), {
   ssr: false,
@@ -10,7 +10,7 @@ const ProductCard = ({ProductData, index} : {ProductData: any, index: number}) =
   const Data = ProductData.ProductData
 
   return (
-    <div className="" onClick={() => {}}>
+    <div className="" >
       <div
         className={`relative aspect-2.5/3 overflow-hidden shadow-lg rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl `}
       >
@@ -20,7 +20,7 @@ const ProductCard = ({ProductData, index} : {ProductData: any, index: number}) =
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           className="object-cover rounded-2xl "
-        //   priority={index < 4}
+          priority={index < 4}
         />
         {/* the Details Bar Over The Image */}
         <div className="absolute top-3 left-3   ">
