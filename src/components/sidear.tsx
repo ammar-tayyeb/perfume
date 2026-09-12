@@ -76,7 +76,7 @@ const Sidebar = () => {
 
         <aside
           id="mobile-sidebar"
-          className={`absolute top-0 z-50 h-full w-3/4 max-w-sm bg-popover text-popover-foreground shadow-lg rounded-xl transition-all duration-300 ease-out ${
+          className={`absolute top-0 z-50 h-full w-3/4 max-w-sm bg-popover text-popover-foreground shadow-lg transition-all duration-300 ease-out ${
             open
               ? 'translate-x-0 opacity-100'
               : isRtl
