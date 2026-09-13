@@ -21,13 +21,14 @@ const Cart = () => {
   const isMobile = useMediaQuery('(max-width: 768px)')
 
   return (
-    <Drawer direction={isMobile ? 'bottom' : isRtl ? 'left' : 'right'}>
+    
+    <Drawer direction={ isRtl ? 'left' : 'right'}>
       <DrawerTrigger asChild>
         <Button variant="outline" name="cart" aria-label='open cart'>
           <Handbag className="h-4 w-4 text-foreground" />
         </Button>
       </DrawerTrigger>
-      <DrawerContent className=" bg-sidebar h-dvh sm:h-auto m-4 rounded-2xl after:h-0 after:w-0">
+      <DrawerContent className=" bg-sidebar h-dvh w-80dvh sm:h-auto m-4 rounded-2xl after:h-0 after:w-0">
         <DrawerHeader>
           <DrawerTitle className='text-start'>
             Cart <span>(0)</span>
