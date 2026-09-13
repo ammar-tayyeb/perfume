@@ -56,6 +56,7 @@ export default function HeroVideo({ content, className }: HeroVideoProps) {
         fill
         priority
         sizes="100vw"
+        objectFit="cover"
         style={{ objectFit: 'cover' }}
       />
     )
