@@ -76,16 +76,16 @@ const Sidebar = () => {
 
         <aside
           id="mobile-sidebar"
-          className={`absolute top-0 z-50 h-full w-3/4 max-w-sm bg-popover text-popover-foreground shadow-lg transition-all duration-300 ease-out ${
+          className={`absolute top-0 z-50 h-full w-3/4 max-w-sm bg-popover text-popover-foreground shadow-lg transition-all duration-300 ease-out  ${
             open
-              ? 'translate-x-0 opacity-100'
+              ? 'translate-x-0 opacity-100 '
               : isRtl
                 ? 'translate-x-full opacity-0'
                 : '-translate-x-full opacity-0'
-          } ${isRtl ? 'right-0 border-s' : 'left-0 border-e'}`}
+          } ${isRtl ? 'right-0 border-s rounded-l-2xl' : 'left-0 border-e rounded-r-2xl'}`}
         >
           <div className="flex items-center justify-between border-b p-4">
-            <h2 className="font-semibold text-lg">Navigation</h2>
+            <h2 className="font-semibold text-lg">ESSENCE</h2>
             <Button
               aria-label="Close navigation"
               size="icon-sm"

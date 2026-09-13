@@ -13,6 +13,7 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer'
 import {useMediaQuery} from '@/hooks/use-media-query'
+import CartItem from './CartItem'
 
 const Cart = () => {
   const { lng } = useParams()
@@ -26,13 +27,13 @@ const Cart = () => {
           <Handbag className="h-4 w-4 text-foreground" />
         </Button>
       </DrawerTrigger>
-      <DrawerContent className=" h-screen sm:h-auto m-4 rounded-2xl after:h-0 after:w-0">
+      <DrawerContent className=" bg-sidebar h-dvh sm:h-auto m-4 rounded-2xl after:h-0 after:w-0">
         <DrawerHeader>
           <DrawerTitle className='text-start'>
             Cart <span>(0)</span>
           </DrawerTitle>
         </DrawerHeader>
-
+        <CartItem />
         <DrawerFooter  >
           <Button>Checkout</Button>
           <DrawerClose asChild>

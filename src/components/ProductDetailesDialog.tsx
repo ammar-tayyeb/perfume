@@ -1,18 +1,10 @@
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@/components/ui/drawer'
-import { useMediaQuery } from '@/hooks/use-media-query'
-import { Eye, X } from 'lucide-react'
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger, } from '@/components/ui/drawer';
+import { useMediaQuery } from '@/hooks/use-media-query';
+import { Eye, X } from 'lucide-react';
 
-import { Button } from './ui/button'
-import Carosl from './Carosl'
+import { Button } from './ui/button';
+import Carosl from './Carosl';
+
 
 const ProductDetailesDialog = ({ product }: { product: any }) => {
   const isMobile = useMediaQuery('(max-width: 768px)')
@@ -27,7 +19,7 @@ const ProductDetailesDialog = ({ product }: { product: any }) => {
             <Eye className="h-4 w-4 text-muted-foreground" />
           </Button>
         </DrawerTrigger>
-        <DrawerContent className="bg-background h-screen sm:h-auto m-4 rounded-2xl after:h-0 after:w-0   ">
+        <DrawerContent className="bg-background h-dvh  sm:h-auto m-4 rounded-2xl after:h-0 after:w-0   ">
           <DrawerHeader className="flex mx-2 mb-6  ">
             <DrawerClose className="w-2.5 h-2.5 bg-none hidden md:block " asChild>
               <Button
