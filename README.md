@@ -8,13 +8,13 @@
 
 > **English:** ESSENCE is a bilingual (English / Arabic RTL) perfume storefront built with Next.js 16, Payload CMS 3, PostgreSQL and Tailwind CSS 4. Work in progress.
 
-![الصفحة الرئيسية](docs/screenshots/home.png)
+![الصفحة الرئيسية](docs/screenshots/hero.png)
 
 ## لقطات الشاشة
 
 ### المنتجات
 
-![المنتجات](docs/screenshots/products.png)
+![المنتجات](docs/screenshots/collection.png)
 
 ### تفاصيل المنتج
 
