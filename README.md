@@ -12,11 +12,17 @@
 
 ## لقطات الشاشة
 
-المنتجات والصور الظاهرة تجريبية.
+### المنتجات
 
 ![المنتجات](docs/screenshots/products.png)
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="عرض الموبايل" width="300"></p>
+### تفاصيل المنتج
+
+![تفاصيل المنتج](docs/screenshots/details.png)
+
+### أقسام الصفحة الرئيسية
+
+![أقسام الصفحة الرئيسية](docs/screenshots/selections.png)
 
 ## حالة المشروع
 
