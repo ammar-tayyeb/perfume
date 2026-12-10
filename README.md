@@ -2,6 +2,8 @@
 
 # ESSENCE — متجر العطور
 
+> 🚧 **المشروع قيد التطوير** ولم يكتمل بعد. الميزات الحالية والمتبقية في قسم [حالة المشروع](#حالة-المشروع).
+
 متجر إلكتروني للعطور بواجهتين عربية وإنكليزية، مع لوحة تحكم لإدارة المنتجات ومحتوى الصفحة الرئيسية. مبني بـ **Next.js** و **Payload CMS**.
 
 > **English:** ESSENCE is a bilingual (English / Arabic RTL) perfume storefront built with Next.js 16, Payload CMS 3, PostgreSQL and Tailwind CSS 4. Work in progress.
