@@ -49,3 +49,7 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local databases (never commit)
+*.db
+/new
